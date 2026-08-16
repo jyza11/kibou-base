@@ -191,5 +191,9 @@ Then Phase 2: PHPCS + WordPress-Coding-Standards, hand-audit, SiteGuard, auto-up
   When listing tasks, open with the compact shortlist index, no prose.
 - Escape on output, sanitize on input, prefix everything `jsd_`. Match the existing style —
   tabs, WordPress docblocks, `__( '...', 'jsd' )` for user-facing strings.
+- **No AI attribution in commits.** Do not add `Co-Authored-By: Claude...` or any Claude/AI
+  signature to commit messages, code comments, or file metadata. This is a client-facing
+  business project — Jeffery is the sole author of record. (One instance of this was added
+  and then removed via amend on 2026-08-16; don't repeat it.)
 
-Last updated: 2026-08-08
+Last updated: 2026-08-16

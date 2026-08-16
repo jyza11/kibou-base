@@ -7,6 +7,62 @@ Task markers follow `IA-GTD/README.md`.
 
 ---
 
+## Tech stack
+
+Three layers. Only Layer 1 ships to the client.
+
+### Layer 1 — the deliverable
+
+```
+jsd-theme/          classic PHP theme, no build step
+├─ style.css           hand-written CSS, no Sass/PostCSS
+├─ functions.php       theme setup, requires the two inc/ files below
+├─ inc/
+│  ├─ cpt-jobs.php      registers 職種 as a Custom Post Type
+│  └─ settings.php      JSD設定 admin page (Settings API)
+├─ front-page.php       reads from cpt-jobs.php + settings.php, holds no data itself
+└─ header.php / footer.php / index.php / single.php / page.php / 404.php
+```
+
+Runs on **WordPress core** (not in this repo — installed by whatever hosts it) + PHP only.
+No plugins, no ACF, no Composer, no npm, no PHP framework on top of WordPress. Each of
+those is a deliberate decision, not an oversight — see Notes below.
+
+### Layer 2 — local dev tooling (Node-based, never ships)
+
+| Tool | Runs on | What it is |
+|---|---|---|
+| `@wordpress/env` | Docker (OrbStack) | Real PHP-FPM 8.2 + real MariaDB 12.3, in containers. Config: `.wp-env.json`. |
+| `@wp-playground/cli` | Node directly | PHP compiled to WebAssembly + SQLite. No config file. |
+
+Both are invoked via `npx` — never installed into the repo, no `node_modules`. Each *mounts*
+`jsd-theme/` into a disposable WordPress install. The theme has no idea either exists; delete
+`.wp-env.json` and the theme itself is unaffected, you'd just lose local preview.
+
+### Layer 3 — process docs (don't run, just describe)
+
+`AGENTS.md` (decisions + rules) · `CLAUDE.md` (pointer to it) · `README.md` (this file) ·
+`RUNBOOK.md` (run/test/deploy/security/disaster recovery).
+
+### Dependency graph
+
+```
+                WordPress core (external)
+                        │ theme API
+                jsd-theme/  (Layer 1)
+                functions.php
+                  ├─ requires inc/cpt-jobs.php
+                  └─ requires inc/settings.php
+                front-page.php calls both
+                        │ mounted into (dev only)
+          ┌─────────────┴─────────────┐
+   wp-env (Docker)              wp-playground (WASM)
+   real PHP+MariaDB             PHP-WASM + SQLite
+   config: .wp-env.json         no config file
+```
+
+---
+
 ## Local development
 
 Two environments, for two different jobs. Both can run at once — different ports.
