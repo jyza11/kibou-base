@@ -9,7 +9,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'JSD_VERSION', '1.0.0' );
+define( 'JSD_VERSION', '1.1.0' );
+
+require get_template_directory() . '/inc/cpt-jobs.php';
+require get_template_directory() . '/inc/settings.php';
 
 /**
  * Theme setup.

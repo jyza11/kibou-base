@@ -7,39 +7,12 @@
 
 get_header();
 
-$jobs = array(
-	array( '01', '営業・販売スタッフ', '家電量販店・キャリアショップでの接客・販売業務。未経験から高収入を目指せる主力ポジション。' ),
-	array( '02', 'オフィスワーク', '一般事務・データ入力・受付など。安定した勤務時間で長期就業が可能です。' ),
-	array( '03', 'IT・エンジニア', 'システム開発・インフラ・ヘルプデスク。スキルに応じた案件を多数ご紹介しています。' ),
-	array( '04', '軽作業・物流', '倉庫内でのピッキング・仕分け・梱包業務。シフトの柔軟性が魅力です。' ),
-);
-
-$stats = array(
-	array( '2025', '設立年 — 挑戦は始まったばかり' ),
-	array( 'No.1', '目指すは日本最強' ),
-	array( '100%', '本気度' ),
-	array( '∞', '可能性' ),
-);
-
-$strengths = array(
-	array( 'スピード対応', '少数精鋭だからこそ実現できる、即断即決のマッチング。ご相談から最短即日で動きます。' ),
-	array( '本気のサポート', 'スタッフ一人ひとりに担当が寄り添い、キャリアも生活も本気で応援します。' ),
-	array( '未来志向のパートナー', '共に成長する企業として、クライアントの事業拡大を長期目線で支えます。' ),
-);
-
-$company = array(
-	array( '会社名', '株式会社JSD' ),
-	array( '英名', 'Japan Super Dispatch' ),
-	array( '設立', '2025年' ),
-	array( 'ミッション', '日本最強の派遣会社を目指す' ),
-);
-
-$recruit = array(
-	array( '応募資格', '18歳以上（高校生不可）／未経験歓迎' ),
-	array( '勤務地', '関東エリア各所（希望を考慮）' ),
-	array( '給与', '時給1,200円〜3,000円 ／ 日給11,000円〜' ),
-	array( '待遇', '各種社保完備・交通費支給・研修制度あり' ),
-);
+// Content now lives in the admin: 職種 menu (CPT) + JSD設定 page.
+$jobs      = jsd_get_jobs();
+$stats     = jsd_content( 'stats' );
+$strengths = jsd_content( 'strengths' );
+$company   = jsd_content( 'company' );
+$recruit   = jsd_content( 'recruit' );
 ?>
 
 <main id="top">
