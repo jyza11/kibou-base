@@ -71,9 +71,16 @@ npx --yes @wordpress/env run cli wp option delete jsd_content
 
 The theme is plain files — deployment is "upload the folder".
 
+**Scripted:** `./scripts/deploy-hosting.sh` — lints the theme, builds the zip, and (if
+`scripts/deploy.env` has `HOSTING_SFTP_*` set) uploads it straight over SFTP. Without that
+config it just builds the zip and prints the manual steps below. See section 3d.
+
+**Manual:**
+
 ```bash
-# Build a clean zip (excludes dotfiles):
-cd jsd-theme && zip -r ../jsd-theme.zip . -x ".*" -x "*/.*" && cd ..
+# Build a zip from exactly what's committed (git archive, not the raw disk —
+# commit first, uncommitted edits won't be included):
+cd jsd-theme && git archive --format=zip -o ../jsd-theme.zip HEAD && cd ..
 ```
 
 1. WP admin → 外観 → テーマ → 新規追加 → テーマのアップロード → `jsd-theme.zip` → 有効化
@@ -97,6 +104,7 @@ This is a **different mechanism** from local dev, not a bigger version of it. `w
 nginx + PHP-FPM + MariaDB as system services. No `npx`, no Docker, no containers.
 
 Use this for the Vultr staging box (see AGENTS.md decision 3). Run as a non-root sudo user.
+This is the manual, native-install path — see section 3c for the scripted Docker alternative.
 
 ```bash
 # 1. Update the system
@@ -190,6 +198,60 @@ Content (jobs, JSD設定) is in the database — untouched by this. Same rule as
 **Why steps 3–4 use `mysql`, not `wp db create`:** `wp-cli` needs `wp-config.php` to exist
 before it can talk to the database, and `wp-config.php` needs the database to exist first.
 The order above breaks that circular dependency.
+
+---
+
+## 3c. Deploy to a VPS with Docker (scripted)
+
+Alternative to 3b for the same Vultr-style box — same end result, different mechanism. See
+`docker/docker-compose.prod.yml` for the reasoning (Caddy instead of nginx+certbot, named
+volumes, `WP_DEBUG` off — a different, production-shaped file from `.wp-env.json`).
+
+**First time only, on the VPS itself:**
+```bash
+ssh you@your-vps
+sudo apt update && sudo apt install -y docker.io docker-compose-plugin
+mkdir -p /home/you/jsd-site/docker
+```
+Then create `docker/deploy.env` on the VPS from `docker/deploy.env.example` — real DB
+passwords go here, and only here. It never gets created or synced from your laptop.
+
+**Every deploy after that, from your Mac:**
+```bash
+cp scripts/deploy.env.example scripts/deploy.env   # first time only — fill in VPS_SSH_*
+./scripts/deploy-docker-vps.sh
+```
+
+What it does: lints the theme, `rsync`s `jsd-theme/` and `docker/` (compose file + Caddyfile,
+never `deploy.env`) to the VPS over SSH, then runs `docker compose up -d` remotely.
+
+Reset: `ssh you@your-vps "cd jsd-site/docker && docker compose down"` (add `-v` to also wipe
+the database — same danger as `wp-env destroy`, don't run it against real content).
+
+---
+
+## 3d. Why these are scripts, not just copy-paste
+
+`scripts/deploy-hosting.sh` and `scripts/deploy-docker-vps.sh` wrap sections 3 and 3c so a
+future dev runs one command instead of retyping steps by hand.
+
+**What the scripts add over copy-paste:**
+- Lint runs automatically, every time, before anything touches a server — can't forget it
+- Config lives in one gitignored file per machine (`scripts/deploy.env`), not scattered
+  across memory or old terminal history
+- Fail loudly and stop (`set -euo pipefail`, explicit checks) instead of half-completing
+
+**What they deliberately don't do:**
+- No hidden defaults. Missing config = the script refuses to run, not "guesses" a target.
+- No secrets pass through them or through this repo. `scripts/deploy.env` holds only
+  hostnames/paths; the real database passwords in `docker/deploy.env` are created directly
+  on the VPS and are never read, synced, or touched by anything that runs on a laptop.
+- They don't replace the manual steps in 3 / 3b / 3c — those stay, because a script that
+  fails is easiest to debug by someone who's read the steps it's standing in for.
+
+Both scripts are executable (`chmod +x` already applied) — run with `./scripts/<name>.sh`,
+not `sh scripts/<name>.sh` (the shebang already picks bash; `sh` on some systems is a
+stricter shell and can reject syntax the script actually needs).
 
 ---
 

@@ -58,6 +58,8 @@ kibou-base-theme/
 ├─ RUNBOOK.md       run / test / deploy / security / disaster recovery
 ├─ .wp-env.json     Docker environment config
 ├─ .gitignore
+├─ docker/          production Docker stack (VPS deploy) — not used locally
+├─ scripts/         deploy-hosting.sh, deploy-docker-vps.sh
 └─ jsd-theme/       ← the actual deliverable
    ├─ style.css        theme header + ALL styles (no build step, no Sass)
    ├─ functions.php    setup, Customizer (8 text fields + 2 images), requires inc/

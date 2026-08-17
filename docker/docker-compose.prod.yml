@@ -1,0 +1,66 @@
+# Production Docker stack for a bare VPS (Vultr, DigitalOcean, any Ubuntu box).
+#
+# NOT the same thing as .wp-env.json — that's a dev tool (WP_DEBUG on,
+# throwaway data, meant to be destroyed and rebuilt constantly). This file
+# is meant to stay running: WP_DEBUG is off, the database and uploads live
+# in named volumes that survive `docker compose down` / `up` / restarts.
+#
+# Uses Caddy instead of nginx+certbot: it gets and renews a free HTTPS
+# certificate automatically as long as SITE_DOMAIN's DNS points at this
+# server and ports 80/443 are open. One less thing to maintain by hand.
+#
+# Needs a deploy.env file in this same folder — see deploy.env.example.
+# That file holds real database passwords: create it directly on the VPS,
+# never commit it, never sync it from a laptop.
+#
+# Usage: docker compose --env-file deploy.env up -d
+# (or just run ../scripts/deploy-docker-vps.sh from your Mac)
+
+services:
+  wordpress:
+    image: wordpress:6.7-php8.2-fpm
+    restart: unless-stopped
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: ${DB_NAME}
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_DEBUG: 0
+    volumes:
+      - wp_data:/var/www/html
+      - ../jsd-theme:/var/www/html/wp-content/themes/jsd-theme:ro
+    depends_on:
+      - db
+
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - wp_data:/var/www/html:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - wordpress
+
+volumes:
+  wp_data:
+  db_data:
+  caddy_data:
+  caddy_config:

@@ -2,3 +2,5 @@
 node_modules/
 *.log
 *.zip
+scripts/deploy.env
+docker/deploy.env

@@ -1,0 +1,6 @@
+{$SITE_DOMAIN} {
+	root * /var/www/html
+	php_fastcgi wordpress:9000
+	file_server
+	encode gzip
+}
