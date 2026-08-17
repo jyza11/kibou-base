@@ -23,7 +23,7 @@
 			<?php else : ?>
 				<span class="jsd-logo__mark">JSD</span>
 			<?php endif; ?>
-			<span class="jsd-logo__text"><?php echo esc_html( jsd_opt( 'jsd_logo_text', 'Japan Super Dispatch' ) ); ?></span>
+			<span class="jsd-logo__text"><?php echo esc_html( jsd_content_field( 'branding', 0 ) ); ?></span>
 		</a>
 
 		<nav class="jsd-nav" aria-label="<?php esc_attr_e( 'グローバルナビ', 'jsd' ); ?>">

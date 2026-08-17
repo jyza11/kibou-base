@@ -104,7 +104,6 @@ h1,h2,h3,p,dl,dd,dt,figure{margin:0;}
 .jsd-card__tag{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.2em;color:var(--jsd-accent);margin-bottom:24px;}
 .jsd-card__title{font-size:20px;font-weight:700;margin-bottom:16px;}
 .jsd-card__desc{font-size:14px;color:var(--jsd-soft);}
-.jsd-card__more{margin-top:32px;font-size:12px;font-family:ui-monospace,Menlo,monospace;color:#94a3b8;}
 
 /* ============ Results ============ */
 .jsd-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--jsd-line);}

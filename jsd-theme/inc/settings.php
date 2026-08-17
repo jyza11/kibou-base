@@ -27,6 +27,94 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function jsd_content_sections() {
 	return array(
+		'branding'     => array(
+			'title'      => __( 'ロゴ・電話・メール', 'jsd' ),
+			'cols'       => array( __( '内容', 'jsd' ) ),
+			'row_labels' => array(
+				__( 'ロゴ横のテキスト', 'jsd' ),
+				__( '電話番号', 'jsd' ),
+				__( '電話受付時間', 'jsd' ),
+				__( 'メールアドレス', 'jsd' ),
+				__( 'メール受付時間', 'jsd' ),
+			),
+			'rows'       => array(
+				array( 'Japan Super Dispatch' ),
+				array( '03-0000-0000' ),
+				array( '平日 9:00 - 18:00' ),
+				array( 'info@example.com' ),
+				array( '24時間受付' ),
+			),
+		),
+		'hero'         => array(
+			'title'      => __( 'HERO（トップの見出し）', 'jsd' ),
+			'cols'       => array( __( '内容', 'jsd' ) ),
+			'row_labels' => array(
+				__( '見出し 1行目', 'jsd' ),
+				__( '見出し 2行目', 'jsd' ),
+				__( '見出し 3行目（赤字）', 'jsd' ),
+				__( 'キャッチコピー 1行目', 'jsd' ),
+				__( 'キャッチコピー 2行目', 'jsd' ),
+				__( 'キャッチコピー 3行目', 'jsd' ),
+				__( 'ボタン「お仕事を探す」側', 'jsd' ),
+				__( 'ボタン「企業のご担当者様」側', 'jsd' ),
+			),
+			'rows'       => array(
+				array( '日本最強の' ),
+				array( '派遣会社を' ),
+				array( '目指す！！' ),
+				array( '株式会社JSD ── Japan Super Dispatch。' ),
+				array( '挑戦者の派遣会社です。' ),
+				array( '働く人にも、企業にも、本気で向き合う。ここから、日本一へ。' ),
+				array( 'お仕事を探す' ),
+				array( '企業のご担当者様' ),
+			),
+		),
+		'about'        => array(
+			'title'      => __( 'ABOUT（会社紹介）', 'jsd' ),
+			'cols'       => array( __( '内容', 'jsd' ) ),
+			'row_labels' => array(
+				__( '見出し 1行目', 'jsd' ),
+				__( '見出し 2行目', 'jsd' ),
+				__( '本文 1段落目', 'jsd' ),
+				__( '本文 2段落目', 'jsd' ),
+				__( '本文 3段落目', 'jsd' ),
+				__( '写真バッジの文字', 'jsd' ),
+			),
+			'rows'       => array(
+				array( '挑戦者として、' ),
+				array( '日本一を狙う。' ),
+				array( '株式会社JSD（Japan Super Dispatch）は、2025年に設立された新進気鋭の派遣会社です。' ),
+				array( '「日本最強の派遣会社になる」──それが私たちの掲げる、まっすぐな目標。若いエネルギーとスピード感で、業界の常識を塗り替えていきます。' ),
+				array( 'まだ小さな会社だからこそ、一人ひとりのスタッフ、一社一社のクライアントに、本気で向き合えます。共に成長し、共に勝つ。それがJSDの流儀です。' ),
+				array( 'CHALLENGER SPIRIT' ),
+			),
+		),
+		'jobs_head'    => array(
+			'title'      => __( 'JOBS（職種セクションの見出し）', 'jsd' ),
+			'cols'       => array( __( '内容', 'jsd' ) ),
+			'row_labels' => array(
+				__( '見出し 1行目', 'jsd' ),
+				__( '見出し 2行目', 'jsd' ),
+				__( '説明文', 'jsd' ),
+			),
+			'rows'       => array(
+				array( 'あなたに合う、' ),
+				array( '働き方が見つかる。' ),
+				array( '多彩な業界・職種の求人を取り揃えています。経験・スキル・ライフスタイルに合わせて選べます。' ),
+			),
+		),
+		'results_head' => array(
+			'title'      => __( 'RESULTS（実績セクションの見出し）', 'jsd' ),
+			'cols'       => array( __( '内容', 'jsd' ) ),
+			'row_labels' => array(
+				__( '見出し 1行目', 'jsd' ),
+				__( '見出し 2行目', 'jsd' ),
+			),
+			'rows'       => array(
+				array( '数字が語る、' ),
+				array( 'JSDの挑戦。' ),
+			),
+		),
 		'stats'     => array(
 			'title'      => __( '実績（数字4つ）', 'jsd' ),
 			'cols'       => array( __( '数値', 'jsd' ), __( '説明', 'jsd' ) ),
@@ -69,6 +157,22 @@ function jsd_content_sections() {
 				array( 'ミッション', '日本最強の派遣会社を目指す' ),
 			),
 		),
+		'recruit_head' => array(
+			'title'      => __( 'RECRUIT（採用セクションの見出し）', 'jsd' ),
+			'cols'       => array( __( '内容', 'jsd' ) ),
+			'row_labels' => array(
+				__( '見出し 1行目', 'jsd' ),
+				__( '見出し 2行目', 'jsd' ),
+				__( '説明文', 'jsd' ),
+				__( 'ボタンの文字', 'jsd' ),
+			),
+			'rows'       => array(
+				array( '一緒に、' ),
+				array( '未来をつくろう。' ),
+				array( '株式会社JSDでは、あなたのキャリアを一緒に描いてくれる仲間を募集しています。未経験歓迎・研修充実・キャリアパス明確。' ),
+				array( 'エントリーする' ),
+			),
+		),
 		'recruit'   => array(
 			'title'       => __( '採用情報', 'jsd' ),
 			'cols'        => array( __( '項目', 'jsd' ), __( '内容', 'jsd' ) ),
@@ -78,6 +182,18 @@ function jsd_content_sections() {
 				array( '勤務地', '関東エリア各所（希望を考慮）' ),
 				array( '給与', '時給1,200円〜3,000円 ／ 日給11,000円〜' ),
 				array( '待遇', '各種社保完備・交通費支給・研修制度あり' ),
+			),
+		),
+		'contact_head' => array(
+			'title'      => __( 'CONTACT（問い合わせセクションの見出し）', 'jsd' ),
+			'cols'       => array( __( '内容', 'jsd' ) ),
+			'row_labels' => array(
+				__( '見出し', 'jsd' ),
+				__( '説明文', 'jsd' ),
+			),
+			'rows'       => array(
+				array( 'まずは、話を聞かせてください。' ),
+				array( 'お仕事をお探しの方、人材をお探しの企業様、どちらもお気軽にお問い合わせください。' ),
 			),
 		),
 	);
@@ -106,6 +222,20 @@ function jsd_content( $key ) {
 		}
 	}
 	return $rows;
+}
+
+/**
+ * Read a single field out of a section — for sections that are really a
+ * list of independent one-column fields (hero, about…), not a table.
+ *
+ * @param string $key Section key.
+ * @param int    $i   Row index.
+ * @param int    $j   Column index, default 0 (all current single-col sections use it).
+ * @return string
+ */
+function jsd_content_field( $key, $i, $j = 0 ) {
+	$rows = jsd_content( $key );
+	return isset( $rows[ $i ][ $j ] ) ? $rows[ $i ][ $j ] : '';
 }
 
 /**

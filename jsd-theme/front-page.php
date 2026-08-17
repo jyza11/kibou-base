@@ -13,6 +13,10 @@ $stats     = jsd_content( 'stats' );
 $strengths = jsd_content( 'strengths' );
 $company   = jsd_content( 'company' );
 $recruit   = jsd_content( 'recruit' );
+
+// EST. year in the ABOUT badge is derived from 会社概要's 設立 field (row 2),
+// not a separately editable field — so it can never drift out of sync.
+$est_year = preg_replace( '/\D/', '', $company[2][1] );
 ?>
 
 <main id="top">
@@ -29,20 +33,20 @@ $recruit   = jsd_content( 'recruit' );
 			<div class="jsd-hero__card">
 				<p class="jsd-eyebrow">— JAPAN SUPER DISPATCH</p>
 				<h1 class="jsd-hero__title">
-					<?php echo esc_html( jsd_opt( 'jsd_hero_line1', '日本最強の' ) ); ?><br>
-					<?php echo esc_html( jsd_opt( 'jsd_hero_line2', '派遣会社を' ) ); ?><br>
-					<span><?php echo esc_html( jsd_opt( 'jsd_hero_line3', '目指す！！' ) ); ?></span>
+					<?php echo esc_html( jsd_content_field( 'hero', 0 ) ); ?><br>
+					<?php echo esc_html( jsd_content_field( 'hero', 1 ) ); ?><br>
+					<span><?php echo esc_html( jsd_content_field( 'hero', 2 ) ); ?></span>
 				</h1>
 				<div class="jsd-hero__lead">
-					<p>株式会社JSD ── Japan Super Dispatch。</p>
-					<p>挑戦者の派遣会社です。</p>
-					<p>働く人にも、企業にも、本気で向き合う。ここから、日本一へ。</p>
+					<p><?php echo esc_html( jsd_content_field( 'hero', 3 ) ); ?></p>
+					<p><?php echo esc_html( jsd_content_field( 'hero', 4 ) ); ?></p>
+					<p><?php echo esc_html( jsd_content_field( 'hero', 5 ) ); ?></p>
 				</div>
 			</div>
 
 			<div class="jsd-hero__cta">
-				<a class="jsd-btn jsd-btn--accent" href="#recruit">お仕事を探す <span aria-hidden="true">→</span></a>
-				<a class="jsd-btn jsd-btn--outline" href="#contact">企業のご担当者様</a>
+				<a class="jsd-btn jsd-btn--accent" href="#recruit"><?php echo esc_html( jsd_content_field( 'hero', 6 ) ); ?> <span aria-hidden="true">→</span></a>
+				<a class="jsd-btn jsd-btn--outline" href="#contact"><?php echo esc_html( jsd_content_field( 'hero', 7 ) ); ?></a>
 			</div>
 		</div>
 
@@ -54,10 +58,10 @@ $recruit   = jsd_content( 'recruit' );
 		<div class="jsd-wrap jsd-about__grid">
 			<div class="jsd-about__text">
 				<p class="jsd-eyebrow">— ABOUT US</p>
-				<h2 class="jsd-h2" style="margin-bottom:32px;">挑戦者として、<br>日本一を狙う。</h2>
-				<p>株式会社JSD（Japan Super Dispatch）は、2025年に設立された新進気鋭の派遣会社です。</p>
-				<p>「日本最強の派遣会社になる」──それが私たちの掲げる、まっすぐな目標。若いエネルギーとスピード感で、業界の常識を塗り替えていきます。</p>
-				<p>まだ小さな会社だからこそ、一人ひとりのスタッフ、一社一社のクライアントに、本気で向き合えます。共に成長し、共に勝つ。それがJSDの流儀です。</p>
+				<h2 class="jsd-h2" style="margin-bottom:32px;"><?php echo esc_html( jsd_content_field( 'about', 0 ) ); ?><br><?php echo esc_html( jsd_content_field( 'about', 1 ) ); ?></h2>
+				<p><?php echo esc_html( jsd_content_field( 'about', 2 ) ); ?></p>
+				<p><?php echo esc_html( jsd_content_field( 'about', 3 ) ); ?></p>
+				<p><?php echo esc_html( jsd_content_field( 'about', 4 ) ); ?></p>
 
 				<dl class="jsd-about__meta">
 					<?php foreach ( $company as $row ) : ?>
@@ -72,8 +76,8 @@ $recruit   = jsd_content( 'recruit' );
 			<figure class="jsd-about__fig">
 				<img src="<?php echo esc_url( jsd_image_url( 'jsd_about_image', 'team.jpg' ) ); ?>" alt="<?php esc_attr_e( '株式会社JSDのチーム', 'jsd' ); ?>" width="1400" height="900" loading="lazy">
 				<figcaption class="jsd-about__badge">
-					<strong>EST.<small>2025</small></strong>
-					<span>CHALLENGER SPIRIT</span>
+					<strong>EST.<small><?php echo esc_html( $est_year ); ?></small></strong>
+					<span><?php echo esc_html( jsd_content_field( 'about', 5 ) ); ?></span>
 				</figcaption>
 			</figure>
 		</div>
@@ -85,9 +89,9 @@ $recruit   = jsd_content( 'recruit' );
 			<div class="jsd-jobs__head">
 				<div>
 					<p class="jsd-eyebrow">— JOB CATEGORIES</p>
-					<h2 class="jsd-h2">あなたに合う、<br>働き方が見つかる。</h2>
+					<h2 class="jsd-h2"><?php echo esc_html( jsd_content_field( 'jobs_head', 0 ) ); ?><br><?php echo esc_html( jsd_content_field( 'jobs_head', 1 ) ); ?></h2>
 				</div>
-				<p class="jsd-note">多彩な業界・職種の求人を取り揃えています。経験・スキル・ライフスタイルに合わせて選べます。</p>
+				<p class="jsd-note"><?php echo esc_html( jsd_content_field( 'jobs_head', 2 ) ); ?></p>
 			</div>
 
 			<div class="jsd-grid">
@@ -97,7 +101,6 @@ $recruit   = jsd_content( 'recruit' );
 						<p class="jsd-card__tag">POINT <?php echo esc_html( $job[0] ); ?></p>
 						<h3 class="jsd-card__title"><?php echo esc_html( $job[1] ); ?></h3>
 						<p class="jsd-card__desc"><?php echo esc_html( $job[2] ); ?></p>
-						<p class="jsd-card__more">MORE →</p>
 					</article>
 				<?php endforeach; ?>
 			</div>
@@ -108,7 +111,7 @@ $recruit   = jsd_content( 'recruit' );
 	<section id="results" class="jsd-section">
 		<div class="jsd-wrap">
 			<p class="jsd-eyebrow">— OUR RESULTS</p>
-			<h2 class="jsd-h2" style="margin-bottom:56px;">数字が語る、<br>JSDの挑戦。</h2>
+			<h2 class="jsd-h2" style="margin-bottom:56px;"><?php echo esc_html( jsd_content_field( 'results_head', 0 ) ); ?><br><?php echo esc_html( jsd_content_field( 'results_head', 1 ) ); ?></h2>
 
 			<div class="jsd-stats">
 				<?php foreach ( $stats as $stat ) : ?>
@@ -137,8 +140,8 @@ $recruit   = jsd_content( 'recruit' );
 		<div class="jsd-wrap jsd-recruit__grid">
 			<div>
 				<p class="jsd-eyebrow">— RECRUIT</p>
-				<h2>一緒に、<br>未来をつくろう。</h2>
-				<p class="jsd-recruit__lead">株式会社JSDでは、あなたのキャリアを一緒に描いてくれる仲間を募集しています。未経験歓迎・研修充実・キャリアパス明確。</p>
+				<h2><?php echo esc_html( jsd_content_field( 'recruit_head', 0 ) ); ?><br><?php echo esc_html( jsd_content_field( 'recruit_head', 1 ) ); ?></h2>
+				<p class="jsd-recruit__lead"><?php echo esc_html( jsd_content_field( 'recruit_head', 2 ) ); ?></p>
 			</div>
 			<div>
 				<dl>
@@ -149,7 +152,7 @@ $recruit   = jsd_content( 'recruit' );
 						</div>
 					<?php endforeach; ?>
 				</dl>
-				<a class="jsd-btn jsd-btn--white" href="#contact">エントリーする <span aria-hidden="true">→</span></a>
+				<a class="jsd-btn jsd-btn--white" href="#contact"><?php echo esc_html( jsd_content_field( 'recruit_head', 3 ) ); ?> <span aria-hidden="true">→</span></a>
 			</div>
 		</div>
 	</section>
@@ -158,21 +161,21 @@ $recruit   = jsd_content( 'recruit' );
 	<section id="contact" class="jsd-section jsd-contact">
 		<div class="jsd-wrap">
 			<p class="jsd-eyebrow">— CONTACT</p>
-			<h2 class="jsd-h2">まずは、話を聞かせてください。</h2>
-			<p class="jsd-contact__lead">お仕事をお探しの方、人材をお探しの企業様、どちらもお気軽にお問い合わせください。</p>
+			<h2 class="jsd-h2"><?php echo esc_html( jsd_content_field( 'contact_head', 0 ) ); ?></h2>
+			<p class="jsd-contact__lead"><?php echo esc_html( jsd_content_field( 'contact_head', 1 ) ); ?></p>
 
 			<div class="jsd-contact__grid">
-				<?php $tel = jsd_opt( 'jsd_tel', '03-0000-0000' ); ?>
+				<?php $tel = jsd_content_field( 'branding', 1 ); ?>
 				<a class="jsd-contact__card" href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $tel ) ); ?>">
 					<small>TEL</small>
 					<b><?php echo esc_html( $tel ); ?></b>
-					<em><?php echo esc_html( jsd_opt( 'jsd_tel_note', '平日 9:00 - 18:00' ) ); ?></em>
+					<em><?php echo esc_html( jsd_content_field( 'branding', 2 ) ); ?></em>
 				</a>
-				<?php $mail = jsd_opt( 'jsd_email', 'info@example.com' ); ?>
+				<?php $mail = jsd_content_field( 'branding', 3 ); ?>
 				<a class="jsd-contact__card" href="mailto:<?php echo esc_attr( $mail ); ?>">
 					<small>MAIL</small>
 					<b><?php echo esc_html( $mail ); ?></b>
-					<em><?php echo esc_html( jsd_opt( 'jsd_email_note', '24時間受付' ) ); ?></em>
+					<em><?php echo esc_html( jsd_content_field( 'branding', 4 ) ); ?></em>
 				</a>
 			</div>
 		</div>

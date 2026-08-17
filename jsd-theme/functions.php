@@ -43,19 +43,10 @@ function jsd_assets() {
 add_action( 'wp_enqueue_scripts', 'jsd_assets' );
 
 /**
- * Get a theme option with fallback.
- *
- * @param string $key     Option key.
- * @param string $default Default value.
- * @return string
- */
-function jsd_opt( $key, $default = '' ) {
-	$value = get_theme_mod( $key, $default );
-	return '' === $value ? $default : $value;
-}
-
-/**
- * Customizer settings.
+ * Customizer settings — images only. Text content lives on the JSD設定
+ * admin page (inc/settings.php) so staff have one place, not two, to
+ * find it. Images stay here: a plain settings page has no built-in media
+ * picker, and Customizer's is free.
  *
  * @param WP_Customize_Manager $wp_customize Customizer instance.
  */
@@ -63,40 +54,10 @@ function jsd_customize_register( $wp_customize ) {
 	$wp_customize->add_section(
 		'jsd_site',
 		array(
-			'title'    => __( 'JSD サイト設定', 'jsd' ),
+			'title'    => __( 'JSD サイト設定（画像）', 'jsd' ),
 			'priority' => 20,
 		)
 	);
-
-	$fields = array(
-		'jsd_logo_text'    => array( __( 'ロゴ横のテキスト', 'jsd' ), 'Japan Super Dispatch' ),
-		'jsd_hero_line1'   => array( __( 'ヒーロー見出し 1行目', 'jsd' ), '日本最強の' ),
-		'jsd_hero_line2'   => array( __( 'ヒーロー見出し 2行目', 'jsd' ), '派遣会社を' ),
-		'jsd_hero_line3'   => array( __( 'ヒーロー見出し 3行目（赤字）', 'jsd' ), '目指す！！' ),
-		'jsd_tel'          => array( __( '電話番号', 'jsd' ), '03-0000-0000' ),
-		'jsd_tel_note'     => array( __( '電話受付時間', 'jsd' ), '平日 9:00 - 18:00' ),
-		'jsd_email'        => array( __( 'メールアドレス', 'jsd' ), 'info@example.com' ),
-		'jsd_email_note'   => array( __( 'メール受付時間', 'jsd' ), '24時間受付' ),
-	);
-
-	foreach ( $fields as $key => $field ) {
-		$wp_customize->add_setting(
-			$key,
-			array(
-				'default'           => $field[1],
-				'sanitize_callback' => 'sanitize_text_field',
-				'transport'         => 'refresh',
-			)
-		);
-		$wp_customize->add_control(
-			$key,
-			array(
-				'label'   => $field[0],
-				'section' => 'jsd_site',
-				'type'    => 'text',
-			)
-		);
-	}
 
 	$wp_customize->add_setting(
 		'jsd_hero_image',
