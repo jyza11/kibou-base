@@ -97,7 +97,7 @@ theme name — don't rename the theme folder.)
 
 ---
 
-## 3b. Deploy to a bare VPS (Vultr / DigitalOcean / any Ubuntu 24.04 box)
+## 3b. Deploy to a bare VPS (Vultr / DigitalOcean / any Ubuntu 24.04 LTS or newer box)
 
 This is a **different mechanism** from local dev, not a bigger version of it. `wp-env` and
 `wp-playground` are Node tools for a laptop — a VPS gets the real stack installed directly:
@@ -105,6 +105,12 @@ nginx + PHP-FPM + MariaDB as system services. No `npx`, no Docker, no containers
 
 Use this for the Vultr staging box (see AGENTS.md decision 3). Run as a non-root sudo user.
 This is the manual, native-install path — see section 3c for the scripted Docker alternative.
+
+**24.04 is a floor, not a requirement.** Any newer Ubuntu LTS works. The version that has to
+be right is **PHP 8.2** (it matches ConoHa/Xserver), and step 2 installs that from
+`ppa:ondrej/php` rather than from Ubuntu's own repo — so the distro's bundled PHP version
+never comes into it. On a just-released LTS, check that `ppa:ondrej/php` publishes for that
+codename before you commit to it.
 
 ```bash
 # 1. Update the system
