@@ -3,4 +3,9 @@
 	php_fastcgi wordpress:9000
 	file_server
 	encode gzip
+
+	# Staging runs on a public temporary domain and carries the client's real
+	# contact details. Keep it out of search results. Remove only if this box
+	# ever becomes the live site (it should not — production is ConoHa/Xserver).
+	header X-Robots-Tag "noindex, nofollow"
 }

@@ -26,6 +26,16 @@ services:
       WORDPRESS_DB_USER: ${DB_USER}
       WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
       WORDPRESS_DEBUG: 0
+      # Site URL comes from SITE_DOMAIN, not from the database. This is what
+      # makes swapping the temporary domain for the client's real one a
+      # one-line change instead of a wp search-replace across the whole DB.
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_HOME', 'https://${SITE_DOMAIN}');
+        define('WP_SITEURL', 'https://${SITE_DOMAIN}');
+        // No editing PHP from the admin. If an admin account is ever
+        // compromised, this stops the theme/plugin editor being used to
+        // execute arbitrary code on the server.
+        define('DISALLOW_FILE_EDIT', true);
     volumes:
       - wp_data:/var/www/html
       - ../jsd-theme:/var/www/html/wp-content/themes/jsd-theme:ro
@@ -54,6 +64,11 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - wp_data:/var/www/html:ro
+      # Caddy serves every static file itself (style.css, assets/images/*).
+      # wp_data only contains an empty stub where the theme is bind-mounted
+      # into the wordpress container, so Caddy needs the same mount or the
+      # whole site renders unstyled with 404s on the theme's assets.
+      - ../jsd-theme:/var/www/html/wp-content/themes/jsd-theme:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:

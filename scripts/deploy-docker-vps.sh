@@ -49,6 +49,18 @@ if ! ssh "${REMOTE}" "test -f ${VPS_REMOTE_PATH}/docker/deploy.env"; then
 	exit 1
 fi
 
+if ssh "${REMOTE}" "grep -qE 'CHANGE_ME|your-domain\.example' ${VPS_REMOTE_PATH}/docker/deploy.env"; then
+	cat <<-MSG >&2
+		==> ${VPS_REMOTE_PATH}/docker/deploy.env still holds placeholder values.
+		    Replace them before deploying. Leaving them means MariaDB initialises with
+		    a password that is public in this repo, and Caddy asks Let's Encrypt for a
+		    certificate for "your-domain.example", which is always rejected.
+		    MariaDB only reads DB_PASSWORD on FIRST start — fixing it later needs
+		    docker compose down -v, which wipes the database.
+	MSG
+	exit 1
+fi
+
 echo "==> Bringing containers up on ${VPS_SSH_HOST}..."
 ssh "${REMOTE}" \
 	"cd ${VPS_REMOTE_PATH}/docker && docker compose --env-file deploy.env -f docker-compose.prod.yml up -d"

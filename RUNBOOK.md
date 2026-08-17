@@ -236,6 +236,37 @@ the database — same danger as `wp-env destroy`, don't run it against real cont
 
 ---
 
+## 3e. First deploy — do it in this order
+
+A freshly deployed WordPress has **no admin account**. Whoever loads
+`/wp-admin/install.php` first creates it and owns the site. This is not theoretical:
+Caddy's new certificate is published to public Certificate Transparency logs within
+minutes, and scanners watch those logs, so an obscure hostname is not protection.
+
+Close the window before it opens:
+
+1. **Vultr firewall — restrict port 443 to your own IP** (`curl -s https://ifconfig.me`).
+   Leave port 80 open to everyone; Let's Encrypt validates over HTTP and cannot issue
+   or renew without it.
+2. `./scripts/deploy-docker-vps.sh` — starts the containers. This does **not** decide
+   who can reach them; the firewall does.
+3. Run `install.php`, pick 日本語 on the first screen, and use a username that is not
+   `admin`.
+4. Configure: activate the theme, set permalinks to 投稿名 (also flushes the `jsd_job`
+   rewrite rules), tick the "discourage search engines" box, delete Hello Dolly, Akismet,
+   and the sample post/page.
+5. **Then** widen the 443 rule to `0.0.0.0/0` — and add a separate `::/0` rule, because
+   Vultr keeps IPv4 and IPv6 rules as distinct entries.
+
+**Never leave a deployed-but-uninstalled WordPress reachable from the internet**, not even
+for a few minutes.
+
+`docker compose down -v` wipes `caddy_data` along with the database, so the certificate is
+re-issued from scratch on the next deploy. Let's Encrypt allows 5 duplicate certificates per
+hostname per week — don't loop on `down -v`.
+
+---
+
 ## 3d. Why these are scripts, not just copy-paste
 
 `scripts/deploy-hosting.sh` and `scripts/deploy-docker-vps.sh` wrap sections 3 and 3c so a
