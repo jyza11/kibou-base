@@ -98,7 +98,7 @@ $est_year = preg_replace( '/\D/', '', $company[2][1] );
 				<?php foreach ( $jobs as $job ) : ?>
 					<article class="jsd-card">
 						<span class="jsd-card__bar" aria-hidden="true"></span>
-						<p class="jsd-card__tag">POINT <?php echo esc_html( $job[0] ); ?></p>
+						<p class="jsd-card__tag"><?php echo esc_html( jsd_content_field( 'jobs_head', 3 ) ); ?> <?php echo esc_html( $job[0] ); ?></p>
 						<h3 class="jsd-card__title"><?php echo esc_html( $job[1] ); ?></h3>
 						<p class="jsd-card__desc"><?php echo esc_html( $job[2] ); ?></p>
 					</article>

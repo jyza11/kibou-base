@@ -96,11 +96,13 @@ function jsd_content_sections() {
 				__( '見出し 1行目', 'jsd' ),
 				__( '見出し 2行目', 'jsd' ),
 				__( '説明文', 'jsd' ),
+				__( '各カードのラベル（番号の前の文字）', 'jsd' ),
 			),
 			'rows'       => array(
 				array( 'あなたに合う、' ),
 				array( '働き方が見つかる。' ),
 				array( '多彩な業界・職種の求人を取り揃えています。経験・スキル・ライフスタイルに合わせて選べます。' ),
+				array( 'POINT' ),
 			),
 		),
 		'results_head' => array(
